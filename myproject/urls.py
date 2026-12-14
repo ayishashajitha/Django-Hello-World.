@@ -5,4 +5,5 @@ from app1 import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home),
+    path('add', views.add, name='add'),
 ]
