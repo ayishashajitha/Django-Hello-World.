@@ -23,7 +23,9 @@ def home(request):
     dest3.desc = 'Clear water and white sand.'
     dest3.price = 900
 
-    return render(request, 'index.html', {'dest1': dest1, 'dest2': dest2, 'dest3': dest3})
+    dests = [dest1, dest2, dest3]
+
+    return render(request, 'index.html', {'dests': dests})
 
 def add(request):
     if request.method == 'POST':

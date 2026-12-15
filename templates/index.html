@@ -25,25 +25,17 @@
         </div>
     </div>
 
+    {% static 'images' as base_url %}
+
     <div class="places">
+        {% for dest in dests %}
         <div class="card">
-            <img src="{% static 'images/place1.jpg' %}">
-            <h2>{{ dest1.name }}</h2>
-            <p>{{ dest1.desc }}</p>
-            <p>₹{{ dest1.price }}</p>
+            <img src="{{ base_url }}/{{ dest.img }}">
+            <h2>{{ dest.name }}</h2>
+            <p>{{ dest.desc }}</p>
+            <p>₹{{ dest.price }}</p>
         </div>
-        <div class="card">
-            <img src="{% static 'images/place2.jpg' %}">
-            <h2>{{ dest2.name }}</h2>
-            <p>{{ dest2.desc }}</p>
-            <p>₹{{ dest2.price }}</p>
-        </div>
-        <div class="card">
-            <img src="{% static 'images/place3.jpg' %}">
-            <h2>{{ dest3.name }}</h2>
-            <p>{{ dest3.desc }}</p>
-            <p>₹{{ dest3.price }}</p>
-        </div>
+        {% endfor %}
     </div>
 </body>
 </html>
