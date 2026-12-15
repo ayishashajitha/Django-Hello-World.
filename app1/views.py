@@ -1,7 +1,29 @@
 from django.shortcuts import render, redirect
+from .models import Destination
 
 def home(request):
-    return render(request, 'index.html')
+    dest1 = Destination()
+    dest1.id = 1
+    dest1.name = 'Paris'
+    dest1.img = 'place1.jpg'
+    dest1.desc = 'City of love and lights.'
+    dest1.price = 700
+
+    dest2 = Destination()
+    dest2.id = 2
+    dest2.name = 'Venice'
+    dest2.img = 'place2.jpg'
+    dest2.desc = 'Beautiful canals and bridges.'
+    dest2.price = 650
+
+    dest3 = Destination()
+    dest3.id = 3
+    dest3.name = 'Maldives'
+    dest3.img = 'place3.jpg'
+    dest3.desc = 'Clear water and white sand.'
+    dest3.price = 900
+
+    return render(request, 'index.html', {'dest1': dest1, 'dest2': dest2, 'dest3': dest3})
 
 def add(request):
     if request.method == 'POST':

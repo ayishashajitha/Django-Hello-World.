@@ -9,7 +9,7 @@
     <nav>
         <h2>Travello</h2>
         <ul>
-            <li>Home</li>
+            <li><a href="/">Home</a></li>
             <li>About</li>
             <li>Places</li>
             <li>Contact</li>
@@ -28,18 +28,21 @@
     <div class="places">
         <div class="card">
             <img src="{% static 'images/place1.jpg' %}">
-            <h2>Paris</h2>
-            <p>City of love and lights.</p>
+            <h2>{{ dest1.name }}</h2>
+            <p>{{ dest1.desc }}</p>
+            <p>₹{{ dest1.price }}</p>
         </div>
         <div class="card">
             <img src="{% static 'images/place2.jpg' %}">
-            <h2>Venice</h2>
-            <p>Beautiful canals and bridges.</p>
+            <h2>{{ dest2.name }}</h2>
+            <p>{{ dest2.desc }}</p>
+            <p>₹{{ dest2.price }}</p>
         </div>
         <div class="card">
             <img src="{% static 'images/place3.jpg' %}">
-            <h2>Maldives</h2>
-            <p>Clear water and white sand.</p>
+            <h2>{{ dest3.name }}</h2>
+            <p>{{ dest3.desc }}</p>
+            <p>₹{{ dest3.price }}</p>
         </div>
     </div>
 </body>
