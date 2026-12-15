@@ -30,6 +30,52 @@
     <div class="places">
         {% for dest in dests %}
         <div class="card">
+            {% if dest.offer %}
+            <div class="offer">Special Offer</div>
+            {% endif %}
+            <img src="{{ base_url }}/{{ dest.img }}">
+            <h2>{{ dest.name }}</h2>
+            <p>{{ dest.desc }}</p>
+            <p>₹{{ dest.price }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travello</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <h2>Travello</h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li>About</li>
+            <li>Places</li>
+            <li>Contact</li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <img src="{% static 'images/hero.jpg' %}">
+        <div class="hero-text">
+            <h1>Let us take you away</h1>
+            <p>Explore the world with Travello</p>
+            <button>Book Now</button>
+        </div>
+    </div>
+
+    {% static 'images' as base_url %}
+
+    <div class="places">
+        {% for dest in dests %}
+        <div class="card">
+            {% if dest.offer %}
+            <div class="offer">Special Offer</div>
+            {% endif %}
             <img src="{{ base_url }}/{{ dest.img }}">
             <h2>{{ dest.name }}</h2>
             <p>{{ dest.desc }}</p>

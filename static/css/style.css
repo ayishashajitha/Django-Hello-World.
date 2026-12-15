@@ -86,3 +86,17 @@ nav ul {
 .card p {
     padding: 10px;
 }
+.card {
+    position: relative;
+}
+
+.offer {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: orange;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+}
