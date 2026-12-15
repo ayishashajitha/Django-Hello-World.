@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travello</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <h2>Travello</h2>
+        <ul>
+            <li>Home</li>
+            <li>About</li>
+            <li>Places</li>
+            <li>Contact</li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <img src="{% static 'images/hero.jpg' %}">
+        <div class="hero-text">
+            <h1>Let us take you away</h1>
+            <p>Explore the world with Travello</p>
+            <button>Book Now</button>
+        </div>
+    </div>
+
+    <div class="places">
+        <div class="card">
+            <img src="{% static 'images/place1.jpg' %}">
+            <h2>Paris</h2>
+            <p>City of love and lights.</p>
+        </div>
+        <div class="card">
+            <img src="{% static 'images/place2.jpg' %}">
+            <h2>Venice</h2>
+            <p>Beautiful canals and bridges.</p>
+        </div>
+        <div class="card">
+            <img src="{% static 'images/place3.jpg' %}">
+            <h2>Maldives</h2>
+            <p>Clear water and white sand.</p>
+        </div>
+    </div>
+</body>
+</html>

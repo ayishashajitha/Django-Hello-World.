@@ -1,20 +1,17 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Calculator</title>
-    <style>
-        body {
-            background-color: #ffe4ec;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin-top: 100px;
-        }
-        h1 { color: #d6336c; }
-        input, button { padding: 8px; margin: 5px; border-radius: 8px; border: 1px solid #d6336c; }
-        button { background-color: #d6336c; color: white; cursor: pointer; }
-    </style>
+    <title>Travel World</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
 </head>
 <body>
-    {% block content %}{% endblock %}
+
+{% block content %}
+{% endblock %}
+
 </body>
 </html>

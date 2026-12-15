@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 
 def home(request):
-    return render(request, 'home.html', {'name': 'Ayisha'})
+    return render(request, 'index.html')
 
 def add(request):
     if request.method == 'POST':

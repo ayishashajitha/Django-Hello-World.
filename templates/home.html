@@ -1,11 +1,74 @@
-{% extends 'layout.html' %}
+{% load static %}
 
-{% block content %}
-    <h1>Hello {{ name }} 🌸</h1>
-    <form action="/add" method="POST">
-        {% csrf_token %}
-        <input type="number" name="num1" placeholder="First number" required>
-        <input type="number" name="num2" placeholder="Second number" required>
-        <button type="submit">Add</button>
-    </form>
-{% endblock %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel World</title>
+
+    <link rel="stylesheet"
+    href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<nav>
+    <h1>Travel World</h1>
+
+    <ul>
+        <li>Home</li>
+        <li>Places</li>
+        <li>Tours</li>
+        <li>Contact</li>
+    </ul>
+</nav>
+
+<section class="hero">
+
+<img src="{% static 'images/hero.jpg' %}">
+
+<div class="hero-text">
+    <h1>Explore The World</h1>
+
+    <p>Your Journey Begins Here</p>
+
+    <button>Book Now</button>
+</div>
+
+</section>
+
+<section class="places">
+
+<div class="card">
+
+<img src="{% static 'images/place1.jpg' %}">
+
+<h2>Maldives</h2>
+
+<p>Beautiful Beaches</p>
+
+</div>
+
+<div class="card">
+
+<img src="{% static 'images/place2.jpg' %}">
+
+<h2>Switzerland</h2>
+
+<p>Snow Mountains</p>
+
+</div>
+
+<div class="card">
+
+<img src="{% static 'images/place3.jpg' %}">
+
+<h2>Paris</h2>
+
+<p>City Of Lights</p>
+
+</div>
+
+</section>
+
+</body>
+</html>
