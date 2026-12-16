@@ -6,4 +6,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home),
     path('add', views.add, name='add'),
+    path('register', views.register, name='register'),
 ]
