@@ -49,3 +49,8 @@ def login(request):
             messages.error(request, 'Invalid username or password')
             return redirect('login')
     return render(request, 'login.html')
+
+def logout(request):
+    auth.logout(request)
+    messages.success(request, 'Logged out successfully!')
+    return redirect('/')
