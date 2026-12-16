@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.contrib import messages
+from django.contrib import messages, auth
 from django.contrib.auth.models import User
 from .models import Destination
 
@@ -31,5 +31,21 @@ def register(request):
 
         User.objects.create_user(username=username, email=email, password=password)
         messages.success(request, 'Account created successfully!')
-        return redirect('/')
+        return redirect('login')
     return render(request, 'register.html')
+
+def login(request):
+    if request.method == 'POST':
+        username = request.POST['username']
+        password = request.POST['password']
+
+        user = auth.authenticate(username=username, password=password)
+
+        if user is not None:
+            auth.login(request, user)
+            messages.success(request, 'Logged in successfully!')
+            return redirect('/')
+        else:
+            messages.error(request, 'Invalid username or password')
+            return redirect('login')
+    return render(request, 'login.html')

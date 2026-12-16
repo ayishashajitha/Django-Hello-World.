@@ -231,3 +231,13 @@ footer {
         padding: 20px;
     }
 }
+.message {
+    animation: fadeout 0.6s ease 3s forwards;
+}
+
+@keyframes fadeout {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}

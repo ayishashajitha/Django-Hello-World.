@@ -67,6 +67,7 @@
             border-radius: 6px;
             margin-bottom: 15px;
             font-size: 14px;
+            animation: fadeout 0.6s ease 3s forwards;
         }
         .message.error {
             color: #b00020;
@@ -83,6 +84,14 @@
             font-size: 14px;
             text-decoration: none;
         }
+                @keyframes fadeout {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+
     </style>
 </head>
 <body>
