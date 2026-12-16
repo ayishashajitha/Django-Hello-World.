@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.contrib import messages
 from django.contrib.auth.models import User
 from .models import Destination
 
@@ -22,10 +23,13 @@ def register(request):
         password2 = request.POST['password2']
 
         if password != password2:
-            return render(request, 'register.html', {'error': 'Passwords do not match'})
+            messages.error(request, 'Passwords do not match')
+            return redirect('register')
         if User.objects.filter(username=username).exists():
-            return render(request, 'register.html', {'error': 'Username already taken'})
+            messages.error(request, 'Username already taken')
+            return redirect('register')
 
         User.objects.create_user(username=username, email=email, password=password)
+        messages.success(request, 'Account created successfully!')
         return redirect('/')
     return render(request, 'register.html')

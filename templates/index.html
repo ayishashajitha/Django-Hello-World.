@@ -3,16 +3,23 @@
 <html>
 <head>
     <title>Travello</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
 </head>
 <body>
+    {% if messages %}
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
     <nav>
         <h2>Travello</h2>
         <ul>
             <li><a href="/">Home</a></li>
             <li>About</li>
             <li>Places</li>
-            <li>Contact</li>
+            <li><a href="/register">Sign up</a></li>
         </ul>
     </nav>
 
@@ -25,6 +32,9 @@
         </div>
     </div>
 
+    <h2 class="section-title">Popular Destinations</h2>
+    <p class="section-sub">Handpicked places for your next trip</p>
+
     {% static 'images' as base_url %}
 
     <div class="places">
@@ -36,9 +46,13 @@
             <img src="{{ base_url }}/{{ dest.img }}">
             <h2>{{ dest.name }}</h2>
             <p>{{ dest.desc }}</p>
-            <p>₹{{ dest.price }}</p>
+            <p class="price">₹{{ dest.price }}</p>
         </div>
         {% endfor %}
     </div>
+
+    <footer>
+        © 2026 Travello. Made with Django.
+    </footer>
 </body>
 </html>

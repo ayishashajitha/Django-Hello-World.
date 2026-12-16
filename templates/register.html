@@ -62,13 +62,19 @@
         button:hover {
             background: #e69500;
         }
-        .error {
-            color: #b00020;
-            background: #fde8e8;
+        .message {
             padding: 8px;
             border-radius: 6px;
             margin-bottom: 15px;
             font-size: 14px;
+        }
+        .message.error {
+            color: #b00020;
+            background: #fde8e8;
+        }
+        .message.success {
+            color: #1b6b2f;
+            background: #e6f6ea;
         }
         .back {
             display: block;
@@ -84,8 +90,10 @@
         <p class="logo">Travello</p>
         <p class="sub">Create your account and start exploring</p>
 
-        {% if error %}
-        <div class="error">{{ error }}</div>
+        {% if messages %}
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
         {% endif %}
 
         <form action="/register" method="POST">
